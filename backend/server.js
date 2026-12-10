@@ -1,3 +1,6 @@
+const taskRoutes = require("./routes/taskRoutes");
+app.use("/api/tasks", taskRoutes);
+app.use(express.json());
 
 const express = require("express");
 const cors = require("cors");
