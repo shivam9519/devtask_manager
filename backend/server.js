@@ -1,10 +1,8 @@
-const taskRoutes = require("./routes/taskRoutes");
-app.use("/api/tasks", taskRoutes);
-app.use(express.json());
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+
+const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
 
@@ -17,13 +15,16 @@ app.get("/", (req, res) => {
     res.send("Welcome to DevTask API!");
 });
 
-// Health check API
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
         message: "DevTask server is running!"
     });
 });
+
+// Task routes
+app.use("/api/tasks", taskRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
